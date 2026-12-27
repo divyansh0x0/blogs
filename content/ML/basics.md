@@ -1,3 +1,5 @@
+# basics
+
 1. Gradient descent
 2. Linear regression
 3. Polynomial regression

@@ -1,7 +1,5 @@
----
-title: The JS Interpreter
-description: Some under the hood working of javascript
----
+# The JS Interpreter
+
 ## The primitives
 
 In javascript a primitive is data that is not an object and has no methods or properties. There are 8 primitive data types in JS:
@@ -16,10 +14,10 @@ In javascript a primitive is data that is not an object and has no methods or pr
 Most of the time, a primitive value is represented directly at the lowest level of the language implementation.
 
 
-### Properties of immutable
+### Properties of Primitives
 #### 1. All primitives are immutable
 All primitives are immutable, that is, they cannot be altered. The language does not offer utilities to mutate primitive values.
-#### 2. Primitives have no Methods
+#### 2. Primitives have no methods
 Yes, primitives offer no methods, the JS engine auto boxes the primitives into a wrapper object and accesses the property 
 on that object instead.
 

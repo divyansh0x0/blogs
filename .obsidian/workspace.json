@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "content/ROS2/Fundamentals of ROS2.md",
+                "file": "content/ROS2/C++ Implementation/Publisher.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Fundamentals of ROS2"
+              "title": "Publisher"
             }
           }
         ]
@@ -102,7 +102,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "content/ROS2/Fundamentals of ROS2.md",
+                "file": "content/ROS2/C++ Implementation/Publisher.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -121,7 +121,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "content/ROS2/Fundamentals of ROS2.md",
+                "file": "content/ROS2/C++ Implementation/Publisher.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -164,7 +164,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "content/ROS2/Fundamentals of ROS2.md",
+                "file": "content/ROS2/C++ Implementation/Publisher.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -192,5 +192,14 @@
     }
   },
   "active": "83e9e93b0a5cc205",
-  "lastOpenFiles": []
+  "lastOpenFiles": [
+    "content/ROS2/C++ Implementation/ROS2 Package Creation.md",
+    "content/ROS2/ROS2 Build Systems.md",
+    "content/ROS2/C++ Implementation/Publisher.md",
+    "content/ROS2/Fundamentals of ROS2.md",
+    "content/Frontend/Nuxt/latex.md",
+    "content/Robotics/basics.md",
+    "content/Robotics/Electronics.md",
+    "content/ROS2/C++ Implementation"
+  ]
 }

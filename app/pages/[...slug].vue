@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FILE_DISPLAY_NAMES } from "~/lib/buildtree";
+import { getFileNameFromStem } from "~/lib/buildtree";
 
 const route = useRoute();
 
@@ -16,7 +16,10 @@ if (!page.value) {
 }
 
 const pageTitle = computed(() => {
-    return FILE_DISPLAY_NAMES[route.path] ?? page.value?.title ?? "Untitled";
+    if (page.value?.stem) {
+        return getFileNameFromStem(page.value.stem);
+    }
+    return page.value?.title ?? "Untitled";
 });
 </script>
 
@@ -49,16 +52,15 @@ const pageTitle = computed(() => {
 .blog {
     position: relative;
     width: 100%;
-    max-width: 72ch;
+    max-width: 68ch;
     margin: 0 auto;
-    padding: 36px 0 64px;
+    padding: 36px 0 72px;
 }
 
 h1 {
-    font-size: 2.15rem;
-    line-height: 1.2;
-    padding-bottom: 18px;
-    margin-bottom: 18px;
-    border-bottom: 1px solid var(--color-outline-variant);
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.25;
+    margin-bottom: 20px;
 }
 </style>

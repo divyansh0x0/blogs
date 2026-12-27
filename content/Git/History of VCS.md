@@ -1,8 +1,5 @@
----
-title: Why GIT came into existence
-description: A small history of Version Control System (VCS)
-dated: 1 January 2025
----
+# History of VCS
+
 (VCS)
 A version control is the system that record changes to a file or set of files over time. If anything bad happens you can revert back to a previous state for any given file.
 

@@ -1,7 +1,4 @@
----
-title: String formatting in python
-description: Basic ways to format string in python
----
+# String Formatting
 
 ## Formatted String Literal
 These were introduced in python 3.6 and are now the preffered method for embedding python expressions into strings

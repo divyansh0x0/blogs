@@ -1,7 +1,4 @@
----
-title: Software Development 
-description: Introduction to Software Development
----
+# Software Development
 
 ## Context of Software Development
 

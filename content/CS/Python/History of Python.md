@@ -1,6 +1,5 @@
----
-description: A bried history of python
----
+# History of Python
+
 **1980s** by Guido van Rossum at Centrum Wiskunde & Informatica (CWI) in the Netherlands.
 
 It was a successor to ABC programming language.

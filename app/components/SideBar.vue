@@ -2,6 +2,10 @@
 import { buildFileTree, getSortedChildren, type DirectoryNode } from "~/lib/buildtree";
 import PathTreeNode from "~/components/PathTreeNode.vue";
 
+const emit = defineEmits<{
+    (e: "navigate"): void;
+}>();
+
 const route = useRoute();
 
 const { data: queryResult } = await useAsyncData("navigation", () =>
@@ -12,8 +16,11 @@ const tree = computed(() => {
     const items = queryResult.value;
     if (!items) return null;
 
-    const paths: [string, string][] = items.map((value) => [value.path, value.title]);
-    return buildFileTree(paths);
+    const files = items.map((value) => ({
+        path: value.path,
+        stem: value.stem ?? value.path,
+    }));
+    return buildFileTree(files);
 });
 
 const activeFolderSlug = computed(() => {
@@ -32,15 +39,18 @@ const activeFolder = computed<DirectoryNode | null>(() => {
 const activeChildren = computed(() => {
     return activeFolder.value ? getSortedChildren(activeFolder.value) : [];
 });
+
+function onClick(e: MouseEvent) {
+    if ((e.target as HTMLElement)?.closest("a")) {
+        emit("navigate");
+    }
+}
 </script>
 
 <template>
-    <div class="nav-container">
+    <div class="nav-container" @click="onClick">
         <nav>
-            <NuxtLink class="back-link" to="/">
-                <Icon name="ic:outline-arrow-back" class="back-icon" />
-                <span>All Topics</span>
-            </NuxtLink>
+            <NuxtLink class="back-link" to="/">← All Topics</NuxtLink>
 
             <template v-if="activeFolder">
                 <h2 class="folder-title">{{ activeFolder.name }}</h2>
@@ -59,54 +69,40 @@ const activeChildren = computed(() => {
 <style scoped>
 .nav-container {
     width: 100%;
-    height: 100%;
 }
 
 nav {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-sm);
-    padding: var(--padding-lg) var(--padding-md);
+    gap: 6px;
+    padding: 16px 12px 24px;
 }
 
 .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
     font-size: 0.85rem;
-    font-weight: 500;
     color: var(--color-on-surface-variant);
-    padding: 6px 8px;
+    padding: 4px 8px;
     border-radius: var(--border-radius-sm);
     width: fit-content;
-    transition: color var(--transition-speed-fast) ease,
-        background-color var(--transition-speed-fast) ease;
 }
 
 .back-link:hover {
     color: var(--color-primary);
-    background-color: var(--color-surface-container-high);
-}
-
-.back-icon {
-    font-size: 1rem;
+    background-color: var(--color-surface);
 }
 
 .folder-title {
-    font-size: 0.82rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--color-on-surface-variant);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-primary);
     padding: 8px 8px 4px 8px;
-    border-bottom: 1px solid var(--color-outline-variant);
-    margin-bottom: 4px;
 }
 
 .path-tree {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 1px;
     padding: 0;
     margin: 0;
 }

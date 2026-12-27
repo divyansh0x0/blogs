@@ -1,9 +1,6 @@
----
-title: Python fundamentals
-description: A bried history of python
---- 
+# Python Fundamentals
 
-## Must knowpython libraries
+## Must-Know Python Libraries
 
 The following librarie:
 1. `math`

@@ -1,7 +1,4 @@
----
-title: "Laplace Transform"
-description: "What Laplace and Fourier transforms really"
----
+# Laplace Transform
 
 ## Integral Transform
 

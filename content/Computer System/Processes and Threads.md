@@ -1,9 +1,4 @@
----
-title: Processes and threads
-description: Explains the difference between processes and threads, how they work, and how operating systems manage execution, memory, and concurrency.
-dated: 24 January 2025
-source:
----
+# Processes and Threads
 
 ## Definitions
 

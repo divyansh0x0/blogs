@@ -15,21 +15,20 @@ const folders = computed(() => {
     const items = queryResult.value;
     if (!items) return [];
 
-    const paths: [string, string][] = items.map((value) => [value.path, value.title]);
-    const tree = buildFileTree(paths);
+    const files = items.map((value) => ({
+        path: value.path,
+        stem: value.stem ?? value.path,
+    }));
+    const tree = buildFileTree(files);
 
     return getSortedChildren(tree)
         .filter((node): node is DirectoryNode => node.type === "directory")
-        .map((dir) => {
-            const total = countFiles(dir);
-            const firstPath = getFirstFilePath(dir) ?? "/";
-            return {
-                slug: dir.slug,
-                name: dir.name,
-                count: total,
-                to: firstPath,
-            };
-        });
+        .map((dir) => ({
+            slug: dir.slug,
+            name: dir.name,
+            count: countFiles(dir),
+            to: getFirstFilePath(dir) ?? "/",
+        }));
 });
 </script>
 
@@ -37,7 +36,6 @@ const folders = computed(() => {
     <div class="home">
         <header class="home-header">
             <h1>Notes</h1>
-            <p class="subtitle">Browse topics by folder.</p>
         </header>
 
         <section class="folder-grid" aria-label="Topics">
@@ -47,14 +45,10 @@ const folders = computed(() => {
                 :to="folder.to"
                 class="folder-card"
             >
-                <div class="card-top">
-                    <Icon name="ic:outline-folder" class="folder-icon" />
-                    <Icon name="ic:outline-arrow-forward" class="arrow-icon" />
-                </div>
-                <h2 class="folder-name">{{ folder.name }}</h2>
-                <p class="folder-count">
+                <span class="folder-name">{{ folder.name }}</span>
+                <span class="folder-count">
                     {{ folder.count }} {{ folder.count === 1 ? "note" : "notes" }}
-                </p>
+                </span>
             </NuxtLink>
         </section>
     </div>
@@ -63,84 +57,47 @@ const folders = computed(() => {
 <style scoped>
 .home {
     width: 100%;
-    max-width: 1040px;
-    margin: 0 auto;
     padding: 40px 0 64px;
 }
 
 .home-header {
-    margin-bottom: 32px;
+    margin-bottom: 24px;
 }
 
 .home-header h1 {
-    font-size: 2.25rem;
-    font-weight: 700;
+    font-size: 1.75rem;
+    font-weight: 600;
     color: var(--color-primary);
-    margin-bottom: 6px;
-}
-
-.subtitle {
-    font-size: 1rem;
-    color: var(--color-on-surface-variant);
 }
 
 .folder-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: var(--spacing-md);
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
 }
 
 .folder-card {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 20px;
-    border-radius: var(--border-radius-lg);
+    gap: 4px;
+    padding: 18px 20px;
+    border-radius: var(--border-radius-md);
     background-color: var(--color-surface);
-    border: 1px solid var(--color-outline-variant);
-    transition: border-color var(--transition-speed) ease,
-        background-color var(--transition-speed) ease,
-        transform var(--transition-speed) ease;
 }
 
 .folder-card:hover {
-    border-color: var(--color-accent);
-    background-color: var(--color-surface-container-high);
-    transform: translateY(-2px);
-}
-
-.card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.folder-icon {
-    font-size: 1.5rem;
-    color: var(--color-accent);
-}
-
-.arrow-icon {
-    font-size: 1.15rem;
-    color: var(--color-on-surface-variant);
-    transition: transform var(--transition-speed) ease,
-        color var(--transition-speed) ease;
-}
-
-.folder-card:hover .arrow-icon {
-    color: var(--color-accent);
-    transform: translateX(3px);
+    background-color: var(--color-surface-hover);
 }
 
 .folder-name {
-    font-size: 1.15rem;
-    font-weight: 650;
+    font-size: 1rem;
+    font-weight: 600;
     color: var(--color-primary);
-    line-height: 1.3;
+    line-height: 1.35;
 }
 
 .folder-count {
-    font-size: 0.875rem;
+    font-size: 0.85rem;
     color: var(--color-on-surface-variant);
 }
 </style>

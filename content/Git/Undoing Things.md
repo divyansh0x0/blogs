@@ -1,7 +1,4 @@
----
-title: How to undo things in GIT
-description: Showcases methods on how to undo changes in GIT
----
+# Undoing Things
 
 One of the common undos takes place when you commit too early and possibly forget to add some files, or you mess up your commit message. If you want to redo that commit, make the additional changes you forgot, stage them, and commit again using the `--amend` option:
 ```bash

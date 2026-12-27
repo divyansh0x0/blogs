@@ -1,7 +1,4 @@
----
-title: "Formula List for ODEs"
-description: "List of all important formulas you must know to solve ODEs"
----
+# Formula List
 
 ## Differential Operator and Inverse Polynomial Operator
 > An operator is a function which maps one function to another
@@ -25,14 +22,14 @@ $$
 This leads to $n$ integrals for $n$ degree polynomial operator. We will find some special cases of f(x) where 
 this property can simplified to single integral
 ### Particular solutions using Inverse Polynomial Operator
-### For Differential Operator
+#### For Differential Operator
 
 1. For polynomial function, we can use binomial expansion of $(1-x)^n = 1 + x + x^2 + x^3 + ... + \infty$. The expansion goes to only $D^n/a^n$ because $D^{k}x^n = 0 \space \forall \space k>n$
    $$
    \frac{1}{(D-a)}x^n = \frac{1}{a}(1-\frac{D}{a})^{-1}x^n =\frac{1}{a}(1+\frac{D}{a}+\frac{D^2}{a^2}+...+\frac{D^n}{a^n})x^n
    $$
 
-### For Polynomial Operator
+#### For Polynomial Operator
 
 1. Pure exponentiation provided $P(a) \ne 0$
 $$

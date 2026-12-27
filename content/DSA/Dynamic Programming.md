@@ -1,9 +1,5 @@
----
-title: Dynamic Programming
-description: Explains what dynamic programming is
-dated: 24 January 2025
-source: https://en.wikipedia.org/wiki/Dynamic_programming
----
+# Dynamic Programming
+
 ## What is Dynamic Programming
 Dynamic programming is both a mathematical optimization method and an algorithmic paradigm. 
 The method was developed by Richard Bellman in the 1950s and has found applications in numerous fields,

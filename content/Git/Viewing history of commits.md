@@ -1,8 +1,4 @@
----
-title: How to view commit history
-description: How one can view commit history
-date: 09 January 2026
----
+# Viewing history of commits
 
 Once you are in a git repository, to see the commit history, the most basic and powerful tool is to use 
 ```
@@ -35,7 +31,7 @@ This opens a pager, listing all the git commits from latest to oldest.
 
 You can also create your own formatter using `--pretty:format:"<space separated format specifiers>"`
 
-### Some usefule specifiers for git log are:
+### Some useful specifiers for git log:
 
 | Specifier | Displays    |
 | ----------| ------------|

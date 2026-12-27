@@ -1,8 +1,4 @@
----
-title: Commit Guidelines
-description: Guidelines to follow when you commit to a project.
-source: Progit, https://cbea.ms/git-commit/
----
+# commit-guidelines
 
 Below are some guidelines to follow when you are commiting to any project. They will prevent you from submitting redundant changes and make collaboration a lot easier.
 

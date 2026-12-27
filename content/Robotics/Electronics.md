@@ -1,6 +1,4 @@
----
-title: Basics of Electronics
----
+# Electronics
 
 ## Bipolar Junction Transistor
 
@@ -39,7 +37,7 @@ Facts:
 2. It flips the signal upside down (180-degree phase shift).
 3. It also has high voltage gain and current gain
 
-### Common Collector (CC) - Used as Buffer
+#### Common Collector (CC) - Used as Buffer
 
 The collector is connected to ground. You feed the input signal into the Base and pull out the output from the Emitter.
 Because the output follows whatever the emitter does, its called **Emitter Follower**.
@@ -49,7 +47,7 @@ Facts:
 1. It does not amplify voltage but amplifies current by a lot
 2. It is used for high current consuming electronics like motors from a weak signal
 
-### Common Base (CB) - Opposite of CC
+#### Common Base (CB) - Opposite of CC
 
 Input is fed into the emitter and the output is pulled from collector.
 

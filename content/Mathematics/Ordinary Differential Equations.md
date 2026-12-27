@@ -1,7 +1,5 @@
----
-title: "Ordinary Differential Equations"
-description: "Contains everything related to ordinary differential equations"
----
+# Ordinary Differential Equations
+
 Note:
 Throughout the blog, we will treat y = f(x)
 ## Definitions

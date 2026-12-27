@@ -16,9 +16,9 @@ export default defineNuxtConfig({
     compatibilityDate: '2024-04-03',
     css: [
         'katex/dist/katex.min.css',
-        './assets/scss/markdown.scss',
-        './assets/css/theme.css',
-        './assets/css/defaults.css',
+        '~/assets/scss/markdown.scss',
+        '~/assets/css/theme.css',
+        '~/assets/css/defaults.css',
     ],
 
     icon: {
@@ -52,7 +52,13 @@ export default defineNuxtConfig({
                         'ts',
                         'python',
                         'java',
-                        'javascript'
+                        'javascript',
+                        'cmake',
+                        'bash',
+                        'shell',
+                        'yaml',
+                        'xml',
+                        'json'
                     ]
                 }
             }
@@ -66,7 +72,7 @@ export default defineNuxtConfig({
                 lang: 'en',
             },
             link: [
-                { rel: 'icon', href: '/Logo.ico' },
+                { rel: 'icon', href: '/blogs/Logo.ico' },
             ],
 
         }

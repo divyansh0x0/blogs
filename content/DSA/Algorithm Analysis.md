@@ -1,7 +1,4 @@
----
-title: "Algorithm analysis - Time and Space Complexity"
-description: "Explains the RAM model used in algorithm analysis" 
----
+# Algorithm Analysis
 
 ## The RAM model
 The RAM (Random Access Machine) is a theoretical model is used in algorithm analysis to estimate time and space complexity

@@ -1,7 +1,4 @@
----
-title: "Insertion Sort"
-description: "A very crude overview of insertion sort"
----
+# Insertion Sort
 
 ## Algorithm
 

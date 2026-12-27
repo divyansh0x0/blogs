@@ -30,11 +30,7 @@ const children = computed(() => {
                 :aria-expanded="isOpen"
                 @click="isOpen = !isOpen"
             >
-                <Icon
-                    name="ic:outline-keyboard-arrow-right"
-                    class="chevron"
-                    :class="{ open: isOpen }"
-                />
+                <span class="marker">{{ isOpen ? "▾" : "▸" }}</span>
                 <span>{{ node.name }}</span>
             </button>
 
@@ -57,61 +53,52 @@ const children = computed(() => {
 
 .file-link {
     display: block;
-    padding: 6px 10px;
+    padding: 5px 8px;
     border-radius: var(--border-radius-sm);
     font-size: 0.9rem;
-    font-weight: 450;
-    line-height: 1.35;
+    line-height: 1.4;
     color: var(--color-on-surface-variant);
-    transition: background-color var(--transition-speed-fast) ease,
-        color var(--transition-speed-fast) ease;
 }
 
 .file-link:hover {
-    background-color: var(--color-surface-container-high);
+    background-color: var(--color-surface);
     color: var(--color-on-surface);
 }
 
 .file-link.router-link-exact-active {
-    background-color: var(--color-accent-subtle);
+    background-color: var(--color-surface);
     color: var(--color-accent);
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .folder-toggle {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
     width: 100%;
-    padding: 6px 8px;
+    padding: 5px 8px;
     border-radius: var(--border-radius-sm);
     font-size: 0.9rem;
     font-weight: 600;
     color: var(--color-on-surface);
     text-align: left;
-    transition: background-color var(--transition-speed-fast) ease;
 }
 
 .folder-toggle:hover {
-    background-color: var(--color-surface-container-high);
+    background-color: var(--color-surface);
 }
 
-.chevron {
+.marker {
     flex-shrink: 0;
-    font-size: 1.1rem;
+    width: 12px;
+    font-size: 0.78rem;
     color: var(--color-on-surface-variant);
-    transition: transform var(--transition-speed-fast) ease;
-}
-
-.chevron.open {
-    transform: rotate(90deg);
 }
 
 .folder-children {
     list-style: none;
-    padding-left: 14px;
-    margin: 2px 0 6px 11px;
-    border-left: 1px solid var(--color-outline-variant);
+    padding-left: 16px;
+    margin: 2px 0 6px 0;
     display: flex;
     flex-direction: column;
     gap: 2px;

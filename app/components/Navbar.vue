@@ -1,6 +1,15 @@
 <script setup lang="ts">
 import SearchBox from "~/components/SearchBox.vue";
 
+defineProps<{
+    showIndexToggle?: boolean;
+    indexOpen?: boolean;
+}>();
+
+const emit = defineEmits<{
+    (e: "toggle-index"): void;
+}>();
+
 const colorMode = useColorMode();
 const isDark = computed({
     get() {
@@ -14,12 +23,25 @@ const isDark = computed({
 
 <template>
     <div class="navbar-inner">
-        <NuxtLink class="brand" to="/">Divyansh Singh</NuxtLink>
+        <div class="left-group">
+            <button
+                v-if="showIndexToggle"
+                type="button"
+                class="icon-btn"
+                :aria-label="indexOpen ? 'Hide index' : 'Show index'"
+                :aria-expanded="indexOpen"
+                :title="indexOpen ? 'Hide index' : 'Show index'"
+                @click="emit('toggle-index')"
+            >
+                <Icon name="ic:outline-menu" />
+            </button>
+            <NuxtLink class="brand" to="/">Divyansh Singh</NuxtLink>
+        </div>
 
         <div class="toolbar">
             <SearchBox class="search-box" />
             <button
-                class="theme-toggle"
+                class="icon-btn"
                 type="button"
                 @click="isDark = !isDark"
                 :aria-label="isDark ? 'Switch to light theme' : 'Switch to dark theme'"
@@ -36,6 +58,8 @@ const isDark = computed({
 .navbar-inner {
     height: 100%;
     width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
     padding: 0 var(--padding-lg);
     display: flex;
     align-items: center;
@@ -43,10 +67,16 @@ const isDark = computed({
     gap: var(--spacing-md);
 }
 
+.left-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
 .brand {
-    font-size: 1.05rem;
-    font-weight: 700;
-    letter-spacing: -0.015em;
+    font-size: 1rem;
+    font-weight: 600;
     color: var(--color-primary);
     white-space: nowrap;
     flex-shrink: 0;
@@ -59,9 +89,9 @@ const isDark = computed({
 .toolbar {
     display: flex;
     align-items: center;
-    gap: var(--spacing-sm);
+    gap: 8px;
     width: 100%;
-    max-width: 380px;
+    max-width: 340px;
 }
 
 .search-box {
@@ -69,26 +99,22 @@ const isDark = computed({
     min-width: 0;
 }
 
-.theme-toggle {
+.icon-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     flex-shrink: 0;
     border-radius: var(--border-radius-md);
-    border: 1px solid var(--color-outline);
-    background-color: var(--color-background);
-    color: var(--color-on-surface);
+    background-color: transparent;
+    color: var(--color-on-surface-variant);
     font-size: 1.15rem;
-    transition: background-color var(--transition-speed) ease,
-        border-color var(--transition-speed) ease,
-        color var(--transition-speed) ease;
 }
 
-.theme-toggle:hover {
-    background-color: var(--color-surface-container-high);
-    border-color: var(--color-secondary);
+.icon-btn:hover {
+    background-color: var(--color-surface);
+    color: var(--color-primary);
 }
 
 @media (max-width: 600px) {
@@ -102,7 +128,7 @@ const isDark = computed({
     }
 
     .toolbar {
-        max-width: 240px;
+        max-width: 200px;
     }
 }
 </style>

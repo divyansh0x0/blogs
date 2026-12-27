@@ -1,8 +1,4 @@
----
-title: CPU Virtualization
-description: Explains various methods of CPU virtualization
-source: "Operating Systems: Three Easy Pieces"
----
+# CPU Virtualization
 
 Following are various methods of virtualization CPU. We will go from most simple to most complicated
 

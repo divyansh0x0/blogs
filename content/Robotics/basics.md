@@ -1,9 +1,4 @@
----
-title: Basics of Robotics
-source: ROS workshop NITH
-date: 11 April 2026
----
-
+# basics
 
 ## Degree of Freedom
 In physics, the number of degree of freedom (DOF) of a mecanical system is the number of independent parameters

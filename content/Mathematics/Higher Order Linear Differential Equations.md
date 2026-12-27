@@ -1,7 +1,4 @@
----
-title: "Linear Differential Equations"
-description: "Theory of higher order linear homogenous and non homogenous differential equations with constant coefficients"
----
+# Higher Order Linear Differential Equations
 
 ## Theorem 1
 For a linear differential equation:

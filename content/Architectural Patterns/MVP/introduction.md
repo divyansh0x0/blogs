@@ -1,8 +1,5 @@
----
-title: Introduction to Model View Presenter
-description: History and overview of MVP pattern
-sources: https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93presenter
----
+# introduction
+
 The **model–view–presenter (MVP)** software pattern was created in the early 1990s at **Taligent**, a joint venture between Apple, IBM, and Hewlett-Packard. It was first used in Taligent’s C++-based CommonPoint environment, later adapted to Java, and became widely known after a paper by Taligent CTO Mike Potel.
 
 > Taligent was a pioneering software company, formed by Apple and IBM

@@ -1,9 +1,4 @@
----
-title: Finding Longest Palindrome Substring
-description: Discusses various algorithms to find longest palindrome substring
-date: 24 January 2026
-source: "https://leetcode.com/problems/longest-palindromic-substring/"
----
+# Longest Palindrome Substring
 
 ## The simplest way : Check all substrings
 

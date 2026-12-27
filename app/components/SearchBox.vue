@@ -33,12 +33,12 @@ function selectResult() {
 
 <template>
     <div role="search" class="search">
-        <div class="input-wrap" :class="{ focused: isOpen }">
+        <div class="input-wrap">
             <Icon name="ic:outline-search" class="search-icon" />
             <input
                 v-model="query"
                 type="search"
-                placeholder="Search notes..."
+                placeholder="Search..."
                 @focus="isOpen = true"
                 @blur="closeSearch"
                 @keydown.esc="closeSearch"
@@ -77,21 +77,15 @@ function selectResult() {
     display: flex;
     align-items: center;
     gap: 8px;
-    height: 36px;
+    height: 34px;
     padding: 0 10px;
-    background-color: var(--color-background);
-    border: 1px solid var(--color-outline);
+    background-color: var(--color-surface);
     border-radius: var(--border-radius-md);
-    transition: border-color var(--transition-speed) ease;
-}
-
-.input-wrap.focused {
-    border-color: var(--color-accent);
 }
 
 .search-icon {
     flex-shrink: 0;
-    font-size: 1.1rem;
+    font-size: 1rem;
     color: var(--color-on-surface-variant);
 }
 
@@ -112,19 +106,18 @@ input::placeholder {
     position: absolute;
     top: calc(100% + 6px);
     right: 0;
-    width: min(460px, 85vw);
+    width: min(440px, 85vw);
     max-height: 60vh;
     overflow-y: auto;
     background-color: var(--color-surface);
-    border: 1px solid var(--color-outline);
     border-radius: var(--border-radius-md);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
     padding: 6px;
     z-index: 1000;
 }
 
 .dark .result-container {
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
 li {
@@ -133,18 +126,17 @@ li {
 
 .search-result {
     display: block;
-    padding: 10px 12px;
+    padding: 9px 12px;
     border-radius: var(--border-radius-sm);
     text-decoration: none;
-    transition: background-color var(--transition-speed-fast) ease;
 }
 
 .search-result:hover {
-    background-color: var(--color-surface-container-high);
+    background-color: var(--color-surface-hover);
 }
 
 .search-result h6 {
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     font-weight: 600;
     color: var(--color-primary);
     margin: 0 0 2px 0;

@@ -1,8 +1,4 @@
----
-title: "Workflows"
-description: "An overview of various types of workflows in Git"
-sources: progit
----
+# workflows
 
 A workflow is a sequence of tasks or steps that are performed in a specific order to complete a specific process ro achieve a goal. It specifies what is done by whom, and in what order.
 

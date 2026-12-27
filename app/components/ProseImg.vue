@@ -25,12 +25,10 @@ const refinedSrc = computed(() => {
     let raw = props.src?.trim() ?? "";
     if (!raw) return "";
 
-    // External URLs and data URIs pass through untouched
     if (/^(?:https?:)?\/\//i.test(raw) || raw.startsWith("data:")) {
         return raw;
     }
 
-    // Strip Obsidian-style vault/relative paths pointing into public/
     raw = raw.replace(/^(?:\.\.\/)+public\//, "/");
     raw = raw.replace(/^\/?public\//, "/");
 
@@ -62,8 +60,7 @@ const refinedSrc = computed(() => {
     display: block;
     max-width: 100%;
     height: auto;
-    margin: var(--spacing-lg) auto;
+    margin: 1.5rem auto;
     border-radius: var(--border-radius-md);
-    border: 1px solid var(--color-outline-variant);
 }
 </style>

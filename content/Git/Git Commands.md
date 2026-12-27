@@ -1,5 +1,3 @@
----
-title: Git commands
-description: A comprehesive list of git commands
----
+# Git Commands
+
 ## Adding files to git

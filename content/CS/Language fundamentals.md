@@ -1,7 +1,4 @@
----
-title: Fundamentals of programming languages
-description: Rigorous definitions of all language fundamental terms used in language design
----
+# Language fundamentals
 
 ## Value
 

@@ -1,7 +1,5 @@
----
-title: What is git
-description: An overview on working of git. Source - progit book
----
+# Working of Git
+
 , the other versions will only store changes to that file. This is known as 
 **delta-based version control**.
 
