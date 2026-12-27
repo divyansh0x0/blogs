@@ -1,45 +1,68 @@
 <script setup lang="ts">
-import Fuse from 'fuse.js'
+import Fuse from "fuse.js";
 
 const query = ref("");
-const isCollapsed = ref(true);
-const {data} = await useAsyncData('search-data', () => queryCollectionSearchSections('content'))
+const isOpen = ref(false);
 
-if (!data.value) {
-    console.error("No search data found")
-} else {
+const { data } = await useAsyncData("search-data", () =>
+    queryCollectionSearchSections("content")
+);
 
-}
-const fuse = new Fuse(data.value ?? [], {
-    keys: ['title', 'description']
-})
-const result = computed(() => {
-    const items = fuse.search(toValue(query)).slice(0, 10)
-    console.log(toValue(query.value), items);
-    return items;
+const fuse = computed(() =>
+    new Fuse(data.value ?? [], {
+        keys: ["title", "content"],
+        threshold: 0.35,
+    })
+);
+
+const results = computed(() => {
+    const q = query.value.trim();
+    if (!q) return [];
+    return fuse.value.search(q).slice(0, 10);
 });
+
+function closeSearch() {
+    isOpen.value = false;
+}
+
+function selectResult() {
+    isOpen.value = false;
+    query.value = "";
+}
 </script>
 
 <template>
-    <div role="search" class="search" :class="{collapsed:isCollapsed}">
-        <input v-model="query" @focusin="()=>isCollapsed = false" @focusout="()=>isCollapsed = true"
-               placeholder="Search..." type="text">
-        <ul class="result-container" v-if="result.length>0">
-            <li v-for="link in result" :key="link.item.id">
-                <NuxtLink class="search-result" :to="link.item.id">
-                    <div>
-                        <h6>
-                            {{ link.item.title }}
-                        </h6>
-                        <p v-if="link.item.content">
-                            {{ link.item.content.slice(0, 55) }}...
-                        </p>
-                    </div>
+    <div role="search" class="search">
+        <div class="input-wrap" :class="{ focused: isOpen }">
+            <Icon name="ic:outline-search" class="search-icon" />
+            <input
+                v-model="query"
+                type="search"
+                placeholder="Search notes..."
+                @focus="isOpen = true"
+                @blur="closeSearch"
+                @keydown.esc="closeSearch"
+            />
+        </div>
+
+        <ul class="result-container" v-if="isOpen && results.length > 0">
+            <li v-for="link in results" :key="link.item.id">
+                <NuxtLink
+                    class="search-result"
+                    :to="link.item.id"
+                    @mousedown.prevent
+                    @click="selectResult"
+                >
+                    <h6>{{ link.item.title }}</h6>
+                    <p v-if="link.item.content">
+                        {{ link.item.content.slice(0, 80) }}<span v-if="link.item.content.length > 80">...</span>
+                    </p>
                 </NuxtLink>
             </li>
         </ul>
-        <div class="result-container empty-state" v-else-if="!isCollapsed && query">
-            No result found
+
+        <div class="result-container empty-state" v-else-if="isOpen && query.trim()">
+            No results found
         </div>
     </div>
 </template>
@@ -47,116 +70,97 @@ const result = computed(() => {
 <style scoped>
 .search {
     position: relative;
-    padding: 0;
     width: 100%;
-    height: 100%;
-    background-color: transparent;
+}
+
+.input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 10px;
+    background-color: var(--color-background);
+    border: 1px solid var(--color-outline);
+    border-radius: var(--border-radius-md);
+    transition: border-color var(--transition-speed) ease;
+}
+
+.input-wrap.focused {
+    border-color: var(--color-accent);
+}
+
+.search-icon {
+    flex-shrink: 0;
+    font-size: 1.1rem;
+    color: var(--color-on-surface-variant);
 }
 
 input {
     width: 100%;
     height: 100%;
     background-color: transparent;
-    padding: var(--padding-sm) 0;
-    font-family: inherit;
-    font-size: 1rem;
+    font-size: 0.9rem;
     color: var(--color-on-surface);
-    border-bottom: 1px solid var(--color-outline);
-    transition: border-color var(--transition-speed) ease;
+}
 
-    &:focus {
-        border-bottom-color: var(--color-primary);
-    }
-    
-    &::placeholder {
-        color: var(--color-on-surface-variant);
-        font-family: "Lora", serif;
-        font-style: italic;
-    }
+input::placeholder {
+    color: var(--color-on-surface-variant);
 }
 
 .result-container {
-    padding: var(--padding-md) 0;
     list-style: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    width: min(460px, 85vw);
     max-height: 60vh;
     overflow-y: auto;
-
-    /* Make it a bigger popup, escaping the sidebar width */
-    position: absolute;
-    top: calc(100% + var(--spacing-sm));
-    right: 0;
-    width: 80vw;
-    max-width: 500px;
-    min-width: 300px;
-    background-color: var(--color-surface); 
+    background-color: var(--color-surface);
     border: 1px solid var(--color-outline);
     border-radius: var(--border-radius-md);
-    
-    /* Optional: A very subtle shadow to lift it off the reading content */
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-    
-    transition: max-height var(--transition-speed) ease, opacity var(--transition-speed) ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+    padding: 6px;
     z-index: 1000;
 }
 
 .dark .result-container {
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-}
-
-.collapsed {
-    .result-container {
-        border: none;
-        max-height: 0;
-        padding: 0;
-        overflow: hidden;
-        opacity: 0;
-        box-shadow: none;
-    }
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
 }
 
 li {
-    height: fit-content;
-    width: 100%;
     margin: 0;
 }
 
 .search-result {
     display: block;
-    width: 100%;
-    height: 100%;
-    padding: var(--padding-md) var(--padding-lg);
-
+    padding: 10px 12px;
+    border-radius: var(--border-radius-sm);
     text-decoration: none;
-    font-size: 1.1em; /* Increased base font size for readability */
+    transition: background-color var(--transition-speed-fast) ease;
+}
 
-    &:hover {
-        background-color: var(--color-surface-variant);
-    }
+.search-result:hover {
+    background-color: var(--color-surface-container-high);
+}
 
-    h6 {
-        font-size: 1.2em; /* Larger title */
-        padding: 0;
-        margin: 0 0 var(--spacing-xs) 0;
-        font-weight: 600;
-        color: var(--color-on-surface);
-        font-family: "Playfair Display", serif;
-    }
+.search-result h6 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin: 0 0 2px 0;
+}
 
-    p {
-        margin: 0;
-        color: var(--color-on-surface-variant);
-        font-family: "Lora", serif;
-        font-size: 0.95em;
-        line-height: 1.4;
-    }
+.search-result p {
+    margin: 0;
+    color: var(--color-on-surface-variant);
+    font-size: 0.82rem;
+    line-height: 1.4;
 }
 
 .empty-state {
-    padding: var(--padding-lg);
+    padding: 16px;
     color: var(--color-on-surface-variant);
-    font-family: "Lora", serif;
-    font-size: 1.1em;
-    font-style: italic;
+    font-size: 0.9rem;
     text-align: center;
 }
 </style>

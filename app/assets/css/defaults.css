@@ -2,98 +2,93 @@
     margin: 0;
     padding: 0;
     border: none;
-    /*outline: none;*/
-
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
-    scroll-behavior: smooth !important;
-    transition: background-color var(--transition-speed) linear, color var(--transition-speed) linear;
 }
 
-html,body, body:fullscreen {
-    font-family: "Lora", serif;
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 20px);
+}
+
+html,
+body,
+body:fullscreen {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
     overflow-x: hidden;
     background-color: var(--color-background);
     color: var(--color-on-background);
     min-height: 100vh;
-    width: 100vw;
+    width: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
-body{
-    /* removed hardcoded margin */
-}
-h1,h2,h3,h4,h5,h6{
-    font-family: "Playfair Display", serif;
-    font-weight: 600;
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
     color: var(--color-primary);
 }
-h1{
-    font-size: 3rem;
+
+h1 {
+    font-size: 2.25rem;
 }
-h2{
-    font-size: 2.5em;
+
+h2 {
+    font-size: 1.5rem;
 }
-h3{
-    font-size: 1.1em;
+
+h3 {
+    font-size: 1.15rem;
 }
-a{
-    color: var(--color-on-surface);
+
+a {
+    color: inherit;
     text-decoration: none;
 }
+
 button {
     background-color: transparent;
     color: var(--color-on-surface);
     cursor: pointer;
-    font-size: 1.1em;
+    font-family: inherit;
+    font-size: 1rem;
     height: fit-content;
-    padding: var(--padding-sm);
-    transition: color var(--transition-speed) linear;
     width: fit-content;
 }
 
-
-/* width */
+/* Scrollbars */
 ::-webkit-scrollbar {
     width: 8px;
+    height: 8px;
 }
 
 ::-webkit-scrollbar-corner {
     background-color: transparent;
 }
 
-/* Track */
 ::-webkit-scrollbar-track {
     background: transparent;
 }
 
-/* Handle */
 ::-webkit-scrollbar-thumb {
     border-radius: 4px;
     background: var(--color-outline);
-    transition: background-color 200ms linear;
 }
 
-/* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-outline-variant);
+    background: var(--color-secondary);
 }
 
 input {
     outline: none;
+    font-family: inherit;
 }
-/**
-Layout shift
 
-Web component is not rendered instantly. There could be a few milliseconds delay.
-
-This is caused by:
-
-JavaScript. Web component cannot be rendered until it is loaded and registered.
-Because of web component spec. Rendering is done asynchronously in browser, often causing tiny delay.
-
-This might cause layout shift.
-
-To avoid layout shift, add this to your CSS:
-**/
 iconify-icon {
     display: inline-block;
     width: 1em;
