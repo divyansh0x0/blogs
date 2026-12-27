@@ -33,6 +33,7 @@ export const FOLDER_DISPLAY_NAMES: Record<string, string> = {
     "nuxt": "Nuxt",
     "python": "Python",
     "robotics": "Robotics",
+    "ros2": "ROS2",
     "sorting-algorithms": "Sorting Algorithms",
     "visitor-pattern": "Visitor Pattern",
 };
@@ -75,6 +76,7 @@ export const FILE_DISPLAY_NAMES: Record<string, string> = {
     "/ml/basics": "ML Basics",
     "/robotics/basics": "Basics of Robotics",
     "/robotics/electronics": "Basics of Electronics",
+    "/ros2/fundamentals-of-ros2": "Fundamentals of ROS2",
 };
 
 export function getFolderDisplayName(slug: string): string {
